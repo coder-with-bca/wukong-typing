@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wukong Typing - a free typing test</title>
+  <meta name="description" content="Wukong Typing is a free, open-source typing test. Measure your speed and accuracy in time or word mode." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="wukong">
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Wukong Typing logo" class="logo" />
+        <div class="brand-text">
+          <span class="brand-name">wukong typing</span>
+          <span class="brand-tag">a free typing test</span>
+        </div>
+      </div>
+      <button id="palette-button" class="ghost-button" title="Command palette (Ctrl+K)">
+        command palette <kbd>Ctrl K</kbd>
+      </button>
+    </header>
+
+    <nav class="config" aria-label="Test settings">
+      <div class="config-group" role="group" aria-label="Mode">
+        <button class="config-button" data-mode="time">time</button>
+        <button class="config-button" data-mode="words">words</button>
+      </div>
+      <div class="config-sep"></div>
+      <div class="config-group" id="value-buttons" role="group" aria-label="Value"></div>
+      <div class="config-sep"></div>
+      <div class="config-group" role="group" aria-label="Theme">
+        <button class="config-button" data-theme-name="wukong">wukong</button>
+        <button class="config-button" data-theme-name="jade">jade</button>
+        <button class="config-button" data-theme-name="dawn">dawn</button>
+        <button class="config-button" data-theme-name="rose">rose</button>
+      </div>
+    </nav>
+
+    <main>
+      <section id="test" class="test" aria-label="Typing test">
+        <div class="hud">
+          <span id="hud-timer" class="hud-item">30</span>
+          <span id="hud-wpm" class="hud-item">wpm 0</span>
+          <span id="hud-acc" class="hud-item">acc 100%</span>
+        </div>
+        <div id="words-wrap" class="words-wrap" tabindex="0" aria-label="Typing area. Click and start typing.">
+          <div id="words" class="words"></div>
+          <div id="caret" class="caret"></div>
+        </div>
+        <div class="hint">
+          <button id="restart-button" class="ghost-button" title="Restart (Tab)">restart <kbd>tab</kbd></button>
+          <span class="hint-text">click the text and start typing</span>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden" aria-label="Results">
+        <div class="results-grid">
+          <div class="result-big">
+            <div class="result-label">wpm</div>
+            <div id="result-wpm" class="result-value">0</div>
+          </div>
+          <div class="result-big">
+            <div class="result-label">accuracy</div>
+            <div id="result-acc" class="result-value">0%</div>
+          </div>
+          <div class="result-row">
+            <div><span class="result-label">raw</span> <span id="result-raw">0</span></div>
+            <div><span class="result-label">consistency</span> <span id="result-consistency">0%</span></div>
+            <div><span class="result-label">characters</span> <span id="result-chars">0/0/0/0</span></div>
+            <div><span class="result-label">time</span> <span id="result-time">0s</span></div>
+          </div>
+          <div id="pb-badge" class="pb-badge hidden">new personal best!</div>
+        </div>
+        <canvas id="chart" class="chart" width="800" height="220" aria-label="Words per minute over time"></canvas>
+        <button id="next-button" class="primary-button">next test</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="pb-line" class="pb-line"></span>
+      <span>wukong typing - free and open source - MIT license</span>
+    </footer>
+  </div>
+
+  <div id="palette" class="palette-overlay hidden" role="dialog" aria-label="Command palette">
+    <div class="palette">
+      <input id="palette-input" type="text" placeholder="type a command..." autocomplete="off" />
+      <ul id="palette-list" class="palette-list"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

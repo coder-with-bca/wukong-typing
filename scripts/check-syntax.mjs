@@ -45,7 +45,7 @@ for (const item of list) {
 }
 const shouldCache = files
   .map((f) => path.relative(root, f).split(path.sep).join('/'))
-  .filter((f) => /^(js|css|assets)\//.test(f) && !/(icon-maskable\.svg|og-image\.png)$/.test(f)); // og-image is only for link previews, no need offline
+  .filter((f) => /^(js|css|assets)\//.test(f) && !/(icon-maskable\.svg|og-image\.(png|jpg))$/.test(f)); // og-image is only for link previews, no need offline
 for (const f of shouldCache) {
   if (!list.includes(f)) problems.push(`sw.js does not precache ${f}`);
 }

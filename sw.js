@@ -1,6 +1,6 @@
 // Service worker: makes Wukong Typing work offline after the first visit.
 // Bump VERSION whenever you change any file listed below so visitors get the update.
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CACHE = `wukong-typing-${VERSION}`;
 
 const PRECACHE = [

@@ -230,4 +230,4 @@ export class TypingSession {
       completedAt: this.finishedAt,
     };
   }
-           }
+}

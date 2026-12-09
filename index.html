@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wukong Typing - a free typing test</title>
   <meta name="description" content="Wukong Typing is a free, open-source typing test. Measure your speed and accuracy in time or word mode." />
+  <meta property="og:title" content="Wukong Typing - a free typing test" />
+  <meta property="og:description" content="A free, open-source typing test. Find your pace with time or word mode." />
+  <meta property="og:url" content="https://coder-with-bca.github.io/wukong-typing/" />
+  <meta property="og:image" content="https://coder-with-bca.github.io/wukong-typing/assets/wukong-typing-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wukong Typing - a free typing test" />
+  <meta name="twitter:description" content="A free, open-source typing test. Find your pace with time or word mode." />
+  <meta name="twitter:image" content="https://coder-with-bca.github.io/wukong-typing/assets/wukong-typing-og.jpg" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -23,72 +33,70 @@
       </button>
     </header>
 
-    <nav class="config" aria-label="Test settings">
-      <div class="config-group" role="group" aria-label="Mode">
-        <button class="config-button" data-mode="time">time</button>
-        <button class="config-button" data-mode="words">words</button>
-      </div>
-      <div class="config-sep"></div>
-      <div class="config-group" id="value-buttons" role="group" aria-label="Value"></div>
-      <div class="config-sep"></div>
-      <div class="config-group" role="group" aria-label="Theme">
-        <button class="config-button" data-theme-name="wukong">wukong</button>
-        <button class="config-button" data-theme-name="jade">jade</button>
-        <button class="config-button" data-theme-name="dawn">dawn</button>
-        <button class="config-button" data-theme-name="rose">rose</button>
-      </div>
-    </nav>
-
     <main>
-      <section id="test" class="test" aria-label="Typing test">
-        <div class="hud">
-          <span id="hud-timer" class="hud-item">30</span>
-          <span id="hud-wpm" class="hud-item">wpm 0</span>
-          <span id="hud-acc" class="hud-item">acc 100%</span>
+      <nav class="config" aria-label="Test settings">
+        <div class="config-group" role="group" aria-label="Mode">
+          <button class="config-button" data-mode="time">time</button>
+          <button class="config-button" data-mode="words">words</button>
         </div>
-        <div id="words-wrap" class="words-wrap" tabindex="0" aria-label="Typing area. Click and start typing.">
-          <div id="words" class="words"></div>
-          <div id="caret" class="caret"></div>
+        <div class="config-sep"></div>
+        <div class="config-group" id="value-buttons" role="group" aria-label="Value"></div>
+        <div class="config-sep"></div>
+        <div class="config-group" role="group" aria-label="Theme">
+          <button class="config-button" data-theme-name="wukong">wukong</button>
+          <button class="config-button" data-theme-name="jade">jade</button>
+          <button class="config-button" data-theme-name="dawn">dawn</button>
+          <button class="config-button" data-theme-name="rose">rose</button>
         </div>
-        <div class="hint">
-          <button id="restart-button" class="ghost-button" title="Restart (Tab)">restart <kbd>tab</kbd></button>
-          <span class="hint-text">click the text and start typing</span>
-        </div>
+      </nav>
+
+      <section class="stats" aria-label="Live results">
+        <span id="stat-value">30</span>
+        <span>wpm <strong id="stat-wpm">0</strong></span>
+        <span>acc <strong id="stat-accuracy">100%</strong></span>
       </section>
 
-      <section id="results" class="results hidden" aria-label="Results">
-        <div class="results-grid">
-          <div class="result-big">
-            <div class="result-label">wpm</div>
-            <div id="result-wpm" class="result-value">0</div>
+      <section class="test" aria-label="Typing test">
+        <div id="words" class="words" aria-live="off"></div>
+        <textarea id="input" class="input" aria-label="Type the words shown above" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </section>
+
+      <p class="hint"><span>restart</span> <kbd>tab</kbd> <span>click the text and start typing</span></p>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">test complete</p>
+            <h1>your results</h1>
           </div>
-          <div class="result-big">
-            <div class="result-label">accuracy</div>
-            <div id="result-acc" class="result-value">0%</div>
-          </div>
-          <div class="result-row">
-            <div><span class="result-label">raw</span> <span id="result-raw">0</span></div>
-            <div><span class="result-label">consistency</span> <span id="result-consistency">0%</span></div>
-            <div><span class="result-label">characters</span> <span id="result-chars">0/0/0/0</span></div>
-            <div><span class="result-label">time</span> <span id="result-time">0s</span></div>
-          </div>
-          <div id="pb-badge" class="pb-badge hidden">new personal best!</div>
+          <button id="restart-button" class="config-button">restart</button>
         </div>
-        <canvas id="chart" class="chart" width="800" height="220" aria-label="Words per minute over time"></canvas>
-        <button id="next-button" class="primary-button">next test</button>
+        <div class="result-grid">
+          <article><span class="result-label">wpm</span><strong id="result-wpm">0</strong></article>
+          <article><span class="result-label">raw wpm</span><strong id="result-raw-wpm">0</strong></article>
+          <article><span class="result-label">accuracy</span><strong id="result-accuracy">100%</strong></article>
+          <article><span class="result-label">consistency</span><strong id="result-consistency">0%</strong></article>
+        </div>
+        <div class="chart-wrap">
+          <h2>speed over time</h2>
+          <canvas id="results-chart" aria-label="Speed over time chart"></canvas>
+        </div>
+        <div class="character-breakdown" aria-label="Character breakdown">
+          <span>correct <strong id="chars-correct">0</strong></span>
+          <span>incorrect <strong id="chars-incorrect">0</strong></span>
+          <span>extra <strong id="chars-extra">0</strong></span>
+          <span>missed <strong id="chars-missed">0</strong></span>
+        </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <span id="pb-line" class="pb-line"></span>
-      <span>wukong typing - free and open source - MIT license</span>
-    </footer>
+    <footer class="footer">wukong typing - free and open source - MIT license</footer>
   </div>
 
-  <div id="palette" class="palette-overlay hidden" role="dialog" aria-label="Command palette">
-    <div class="palette">
-      <input id="palette-input" type="text" placeholder="type a command..." autocomplete="off" />
-      <ul id="palette-list" class="palette-list"></ul>
+  <div id="palette" class="palette" hidden>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input id="palette-input" type="text" placeholder="Type a command..." autocomplete="off" />
+      <div id="palette-options" class="palette-options"></div>
     </div>
   </div>
 

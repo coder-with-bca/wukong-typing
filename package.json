@@ -1,20 +1,17 @@
 {
   "name": "wukong-typing",
   "version": "1.0.0",
-  "description": "A free, open-source, Monkeytype-style typing test app. Original code, zero dependencies.",
+  "description": "Wukong Typing - a free, minimalist, customizable typing test that runs entirely in your browser.",
   "type": "module",
+  "private": true,
+  "license": "MIT",
   "scripts": {
-    "start": "node serve.mjs",
-    "test": "node --test"
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check": "node scripts/check-syntax.mjs"
   },
-  "keywords": [
-    "typing",
-    "typing-test",
-    "wpm",
-    "speed",
-    "keyboard",
-    "practice"
-  ],
-  "author": "Akash Maurya",
-  "license": "MIT"
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["typing", "typing-test", "wpm", "vanilla-js", "pwa", "no-build"]
 }

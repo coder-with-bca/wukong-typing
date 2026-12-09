@@ -1,5 +1,8 @@
 node_modules/
+_site/
 .DS_Store
 Thumbs.db
 *.log
-dist/
+.env
+.vscode/
+.idea/
